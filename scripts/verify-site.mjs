@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const html = readFileSync('index.html', 'utf8');
 const localAssets = [...html.matchAll(/(?:src|href)="(?!https?:|#|mailto:)([^\"]+)"/g)]
-  .map((match) => match[1])
+  .map((match) => match[1].split(/[?#]/, 1)[0])
   .filter((asset) => !asset.startsWith('data:'));
 const missing = localAssets.filter((asset) => !existsSync(asset));
 const required = ['id="messageInput"', 'id="senderInput"', 'id="urlInput"', 'id="analyzeBtn"', 'aria-live="polite"'];
