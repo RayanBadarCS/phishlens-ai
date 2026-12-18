@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080e16" />
+  <meta name="description" content="Explainable AI-assisted phishing triage for security teams." />
+  <title>PhishLens — Message threat intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-extra.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="PhishLens home"><span class="brand-mark">P<span>+</span></span><span>phish<span class="brand-light">lens</span></span></a>
+      <div class="workspace"><span class="workspace-dot"></span><span>Security workspace</span><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#analyze"><span class="nav-icon">◈</span>Message analysis <span class="nav-count">01</span></a>
+        <a class="nav-item" href="#recent"><span class="nav-icon">◷</span>Recent scans</a>
+        <a class="nav-item" href="#method"><span class="nav-icon">⌘</span>Detection model</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-card"><span class="live-dot"></span><div><b>Analysis engine online</b><small>Local ruleset · v1.4.2</small></div></div><div class="user"><div class="avatar">RB</div><div><b>Security analyst</b><small>Personal workspace</small></div><span class="dots">•••</span></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b>Message analysis</b></div><div class="top-right"><span class="secure"><span>●</span> Private analysis</span><button class="icon-button" aria-label="Help">?</button></div></header>
+      <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THREAT INTELLIGENCE / EMAIL</div><h1>See the signal<br class="mobile-break" /> in the noise<span class="accent">.</span></h1><p>Analyze suspicious messages with explainable AI-assisted detection.<br class="desktop-break" /> Every score comes with evidence you can verify.</p></div><div class="heading-stats"><span class="pulse-ring">✳</span><div><strong>Explainable</strong><small>Every signal, accounted for</small></div></div></section>
+      <section class="analysis-grid" id="analyze">
+        <div class="panel input-panel"><div class="panel-head"><div><span class="step">01</span><h2>Inspect a message</h2></div><button id="clearBtn" class="text-button">Clear all <span>↗</span></button></div><div class="field-label">EMAIL CONTENT <span>Paste the message body or headers</span></div><textarea id="messageInput" spellcheck="false" placeholder="Paste a suspicious email here…&#10;&#10;Include the sender, subject, links, and message body for the most useful analysis."></textarea><div class="form-row"><div class="field-wrap"><label for="senderInput">SENDER ADDRESS <span>OPTIONAL</span></label><div class="input-icon"><span>✉</span><input id="senderInput" placeholder="name@company.com" /></div></div><div class="field-wrap"><label for="urlInput">SUSPECT URL <span>OPTIONAL</span></label><div class="input-icon"><span>↗</span><input id="urlInput" placeholder="https://example.com" /></div></div></div><div class="input-footer"><span class="privacy-note"><span>◉</span> Processed locally in your browser</span><button id="analyzeBtn" class="primary-button"><span class="button-icon">✳</span> Analyze message <span class="arrow">→</span></button></div><div class="sample-row"><span>TRY A SAMPLE</span><button class="sample-chip" data-sample="invoice">Invoice lure <span>↗</span></button><button class="sample-chip" data-sample="credential">Credential theft <span>↗</span></button><button class="sample-chip" data-sample="legit">Legitimate note <span>↗</span></button></div></div>
+        <div class="panel result-panel" id="results" aria-live="polite" aria-atomic="true"><div class="result-empty"><div class="empty-orbit"><span>✳</span></div><div class="empty-label">AWAITING INPUT</div><h3>Your analysis<br />starts here.</h3><p>Run a message through PhishLens to get a risk score, evidence, and recommended next steps.</p><div class="empty-footer"><span class="live-dot"></span> Ready when you are</div></div></div>
+      </section>
+      <section class="method-strip" id="method"><div class="method-icon">⌁</div><div><b>Built for analyst judgment, not blind trust.</b><p>PhishLens uses a transparent, weighted ruleset inspired by phishing indicators. It does not contact links or send message content to a server.</p></div><a href="#method">How scoring works <span>↗</span></a></section>
+      <section id="recent" class="recent-section"><div class="recent-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR SESSION</div><h2>Recent analyses</h2></div><span class="session-tag">THIS SESSION ONLY</span></div><div id="history" class="history-list"><div class="history-empty">Your recent scans will appear here.</div></div></section>
+      <footer><span>© 2025 PHISHLENS</span><span>Explainable security, one signal at a time.</span><span>CLIENT-SIDE ANALYSIS <i></i></span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
