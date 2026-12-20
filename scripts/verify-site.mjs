@@ -16,4 +16,3 @@ if (missing.length || missingMarkup.length) {
 }
 
 console.log(`Static site validation passed (${localAssets.length} local assets, ${required.length} interface checks).`);
-
